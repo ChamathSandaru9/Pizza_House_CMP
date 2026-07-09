@@ -1,0 +1,68 @@
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza House CMP</title>
+    <link rel="icon" type="image/x-icon" href="Pizza House Logo.png">
+    <link rel="stylesheet" href="2-login.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <header class="shop-header">
+            <img src="Pizza House Logo.png">
+            <h1>Pizza House</h1>
+            <h2>Complaint Management Portal</h2>
+        </header>
+
+        <div class="split-layout">
+            <section class="auth-box login-box">
+                <button class="btn-back" onclick="window.location.href='index.html'" aria-label="Go back">
+                    <i class="ti ti-arrow-left"></i>
+                </button>
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Log in to track your current complaints</p>
+                
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <input type="email" id="login-email" required placeholder="name@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-pass">Password</label>
+                        <input type="password" id="login-pass" required placeholder="Enter your password">
+                    </div>
+                    
+                    <button type="button" id="btn-login" class="btn btn-primary">Log In</button>
+                </form>
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='3-CreateAccount.html'">Create an Account</button>
+            </section>
+            <script src="accounts.js"></script>
+            <script>
+            document.getElementById('btn-login').addEventListener('click', function() {
+                var emailInput = document.getElementById('login-email').value.trim();
+                var passwordInput = document.getElementById('login-pass').value;
+                var matchedUser = accounts.find(function(account) {
+                    return account.email === emailInput && account.password === passwordInput;
+                });
+                if (matchedUser) {
+                    if (matchedUser.role === "admin") {
+                        alert("Welcome back, Admin!");
+                        window.location.href = "4-AdminPortal.html"; 
+                    }
+                    else if (matchedUser.role === "Customer") {
+                        alert("Welcome back, " + matchedUser.name + "!");
+                        window.location.href = "5-CustomerPortal.html?email=" + encodeURIComponent(matchedUser.email);
+                    }
+                } else {
+                    alert("Invalid Email or Password. Please try again.");
+                }
+            });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

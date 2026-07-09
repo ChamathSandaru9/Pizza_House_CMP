@@ -1,0 +1,59 @@
+<html>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pizza House CMP</title>
+        <link rel="icon" type="image/x-icon" href="Pizza House Logo.png">
+        <link rel="stylesheet" href="3-CreateAccount.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    </head>
+    <body>
+        <section class="auth-box register-box">
+            <button class="btn-back" onclick="window.location.href='2-login.html'" aria-label="Go back">
+                <i class="ti ti-arrow-left"></i>
+            </button>
+                <h2>New Customer?</h2>
+                <p class="subtitle">Create an account to submit a new complaint</p>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-phone">Phone Number</label>
+                        <input type="tel" id="reg-phone" required placeholder="e.g., +123456789">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-pass">Password</label>
+                        <input type="password" id="reg-pass" required placeholder="Create a strong password">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary">Create Account</button>
+                </form>
+            </section>
+            <script>
+        document.getElementById('registerForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            const phone = document.getElementById('reg-phone').value;
+            const password = document.getElementById('reg-pass').value;
+
+            alert("✅ Account created! Your details have been saved.");
+
+            window.location.href = "2-login.html";
+        });
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+ 
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+ 
+.video-background video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+ 
+.video-background::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.50);
+}
+ 
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+ 
+.content-box {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+ 
+.content-box img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 4px;
+}
+ 
+.content-box h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #c0392b;
+    margin-bottom: 6px;
+}
+ 
+.content-box h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #ff9800;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+ 
+.content-box p {
+    font-size: 0.92rem;
+    color: #555555;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+ 
+.signin-btn {
+    display: inline-block;
+    padding: 13px 48px;
+    background-color: #c0392b;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+ 
+.signin-btn:hover {
+    background-color: #a93226;
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza House CMP</title>
+    <link rel="icon" type="image/x-icon" href="Pizza House Logo.png">
+    <link rel="stylesheet" href="5-CustomerPortal.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <div class="profile-welcome">
+            <div>
+                Hello, <span id="display-customer-name" style="font-weight: bold;">Customer</span>! 
+                <span id="display-customer-id" style="font-size: 12px; opacity: 0.8;">--</span>
+            </div>
+            <a onclick="window.location.href='index.html'" class="logout-link">Logout</a>
+        </div>
+        
+        <div class="top-nav-buttons">
+            <button id="btn-nav-new" class="nav-btn left-btn active" onclick="switchView('new-complaint-view')">📝 New Complaint</button>
+            <button id="btn-nav-my" class="nav-btn right-btn" onclick="switchView('my-complaints-view')">📋 My Complaints</button>
+        </div>
+
+        <div id="new-complaint-view" class="view-section active">
+            <div class="dashboard-banner">
+                <h2>Submit a New Complaint</h2>
+                <p>Fill in the form below to submit your complaint. We will respond within 24 hours.</p>
+            </div>
+
+            <div class="card">
+                <h3>Submit Complaint Form</h3>
+                <form id="complaint-form">
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" required placeholder="e.g., Pepperoni Pizza">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="Food Quality">Food Quality</option>
+                            <option value="Packaging">Packaging</option>
+                            <option value="Delivery">Delivery</option>
+                            <option value="Hygiene">Hygiene</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="4" required placeholder="Describe what went wrong in detail..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Complaint Priority</label>
+                        <select id="priority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo-upload">Optional Photo Upload</label>
+                        <input type="file" id="photo-upload" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="my-complaints-view" class="view-section">
+            <div class="card">
+                <h2>My Complaints History</h2>
+                <p class="subtitle">Track the status and progress of your submitted complaints below.</p>
+                
+                <div class="table-responsive">
+                    <table class="complaints-table">
+                        <thead>
+                            <tr>
+                                <th>Complaint ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Admin Response</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customer-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!--Account data-->
+    <script src="accounts.js"></script>
+    <!--Complaint data-->
+    <script src="complaints.js"></script>
+    <script>
+        
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(viewId).classList.add('active');
+            
+            if (viewId === 'new-complaint-view') {
+                document.getElementById('btn-nav-new').classList.add('active');
+            } else if (viewId === 'my-complaints-view') {
+                document.getElementById('btn-nav-my').classList.add('active');
+            }
+        }
+
+        var urlParams = new URLSearchParams(window.location.search);
+        var activeUserEmail = urlParams.get('email');
+
+        var activeCustomer = accounts.find(function(account) {
+            return account.email === activeUserEmail;
+        });
+
+        if (activeCustomer) {
+            document.getElementById('display-customer-name').innerText = activeCustomer.name;
+            document.getElementById('display-customer-id').innerText = activeCustomer.id;
+            
+            loadPreviousComplaints(activeCustomer.email);
+        } else {
+            alert("No user session found. Returning to login.");
+            window.location.href = "2-login.html";
+        }
+
+        function loadPreviousComplaints(email) {
+            var tableBody = document.getElementById('customer-table-body');
+            tableBody.innerHTML = "";
+
+            var userComplaints = complaints.filter(function(item) {
+                return item.customerEmail === email;
+            });
+
+            if (userComplaints.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#718096;">No history records found.</td></tr>`;
+                return;
+            }
+
+            userComplaints.forEach(function(item) {
+                var adminFeedback = item.adminResponse ? item.adminResponse : "Awaiting admin feedback...";
+                var rowHTML = `
+                    <tr>
+                        <td><strong>${item.id}</strong></td>
+                        <td>${item.product}</td>
+                        <td>${item.category}</td>
+                        <td>${item.priority}</td>
+                        <td><span class="status-badge">${item.status}</span></td>
+                        <td style="color:#718096; font-style:italic;">${adminFeedback}</td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', rowHTML);
+            });
+        }
+
+        document.getElementById('complaint-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            var prodName = document.getElementById('product-name').value;
+            var category = document.getElementById('category').value;
+            var description = document.getElementById('description').value;
+            var priority = document.getElementById('priority').value;
+            
+            var generatedId = "CMP-" + Math.floor(1000 + Math.random() * 9000);
+
+            var newComplaintObj = {
+                id: "#" + generatedId,
+                product: prodName,
+                category: category,
+                status: "New",
+                priority: priority,
+                date: new Date().toISOString().split('T')[0],
+                customerName: activeCustomer.name,
+                customerPhone: activeCustomer.phone,
+                customerEmail: activeCustomer.email,
+                description: description,
+                photo: "",
+                adminResponse: ""
+            };
+
+            complaints.push(newComplaintObj);
+
+            loadPreviousComplaints(activeCustomer.email);
+
+            alert("Complaint submitted successfully!");
+            document.getElementById('complaint-form').reset();
+            switchView('my-complaints-view');
+        });
+    </script>
+</body>
+</html>
